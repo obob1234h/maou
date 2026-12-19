@@ -1,0 +1,27 @@
+{
+  "name": "魔王盤",
+  "short_name": "魔王盤",
+  "lang": "ja",
+  "description": "魔王盤（まおうばん） モンスター将棋",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#110f1e",
+  "background_color": "#110f1e",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
