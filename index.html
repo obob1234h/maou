@@ -19,7 +19,7 @@
 'use strict';
 // 設定、駒、盤、思考、通信。配布用はこの HTML だけで動作します。
 const CONFIG = {
-  version: '5.0.0', stage: 5, storage: 'maouban:saves:1',
+  version: '5.1.0', stage: 5, storage: 'maouban:saves:1',
   realms: ['紅蓮','蒼氷','紫電'], colors: ['#ef593d','#44bdff','#c38fff'],
   timers: {
     fast:{name:'5分 ＋ 10秒',main:300000,extra:10000},
@@ -852,6 +852,123 @@ th{color:var(--gold)}
  #modal .row{gap:6px}
 }
 @media(max-width:350px){#modal .tabs button{font-size:12px}#modal h2{font-size:20px}#modal p{font-size:13px}.side .tray{font-size:12px}}
+
+/* ホームの設定と引き継ぎ */
+#settings h2{width:fit-content;margin-inline:auto}
+#shade:has(#settings){grid-template:minmax(0,1fr)/minmax(0,1fr)}
+#modal:has(#settings){max-height:calc(100% - 6px);overflow-y:auto;touch-action:pan-y}
+#settings,#settings :not(input){touch-action:pan-y}
+.saveLinks{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}
+#modal #settings .saveLinks button{padding:8px 4px;line-height:1.35;background:linear-gradient(145deg,#4d3743,#2d2237);border-color:#c3894f}
+.saveLinks span{font-size:11px;color:#eed2ad}
+.saveLinks b{display:block;letter-spacing:.05em;font-size:15px;color:var(--gold)}
+.saveLinks .ico{width:23px;height:23px}
+#shade:has(#transfer){
+ top:max(env(safe-area-inset-top,0px),var(--code-top,0px));
+ bottom:max(env(safe-area-inset-bottom,0px),var(--code-bottom,0px));
+ grid-template:minmax(0,1fr)/minmax(0,1fr)
+}
+#modal:has(#transfer){width:min(94%,438px);max-height:calc(100% - 6px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}
+#transfer,#transfer *{touch-action:pan-y}
+#transfer{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+#modal #transfer h2{font-size:clamp(18px,5.3vw,23px)}
+#modal #transfer p{margin:0;font-size:14px;line-height:1.6}
+#modal #transfer .saveHelp{text-align:left}
+#modal #transfer .row{margin:0;gap:8px}
+#modal #transfer .row button{min-height:44px;padding:6px 7px;font-size:14px}
+#modal #transfer .recover{justify-self:center;background:none;box-shadow:none;border-color:transparent;color:var(--gold);padding-block:6px;min-height:38px;font-size:13px}
+.saveBrief{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 6px;border-block:1px solid #e0a55766;background:#140f1d70;font-size:13px}
+.saveBrief b{font:900 18px var(--serif);color:var(--gold)}
+#transfer #saveCode{
+ display:block;width:100%;min-width:0;resize:none;appearance:none;-webkit-appearance:none;border:1px solid #ae834f;border-radius:8px;
+ background:#100e1b;box-shadow:inset 0 2px 7px #04030b77;color:#fff4d8;padding:10px 12px;
+ font:400 16px/1.45 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;word-break:break-all;cursor:text;
+ -webkit-user-select:text;user-select:text;-webkit-touch-callout:default;touch-action:auto;caret-color:#ffdb8c
+}
+#saveCode:focus{outline:2px solid #ffda7c;outline-offset:1px}
+#saveCode::placeholder{color:#b8a88f}
+#saveCode::selection{color:#171021;background-color:#ffdc91}
+#saveMessage{font-size:13px;line-height:1.55;color:#a8f6cc;text-align:left}
+#saveMessage:not(.warning){text-align:center}
+#saveMessage.warning{color:#ffb6a3}
+#saveMessage:empty{display:none}
+.saveCompare{display:grid;grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr);gap:5px;align-items:center}
+.saveCard{background:#160f20a6;border-radius:9px;border:1px solid #886444;font-size:13px;line-height:1.55;padding:9px 3px;overflow-wrap:anywhere;color:#eedbc1}
+.saveCard:last-child{background:linear-gradient(125deg,#743227,#391c2d);color:#fff1d2;border-color:var(--gold)}
+.saveCard b{display:block;font:900 23px/1.6 var(--serif);color:var(--gold)}
+.saveCard span{display:inline-block;margin-inline:4px}
+.saveCard div:last-child{font-size:12px}
+@media(max-height:715px) and (orientation:portrait){
+ #modal #settings .setting{margin-top:9px}
+ #settings .row,.saveLinks{margin-top:10px}
+ #modal #settings input{height:30px}
+}
+@media(max-height:610px) and (orientation:portrait){
+ #modal #settings .setting{margin-top:6px}
+ #settings .row,.saveLinks{margin-top:7px}
+ #modal #settings input{height:27px}
+ #modal #settings .saveLinks button{padding-block:5px}
+ #modal #settings small{position:absolute;top:13px;right:16px;font-size:10px}
+}
+@media(max-height:555px) and (orientation:portrait){
+ #modal #settings .setting{margin-top:4px}
+ #modal #settings small{top:11px}
+ #modal #settings input{height:25px}
+}
+@media(max-height:740px) and (orientation:landscape){
+ #modal:has(#settings){width:min(95%,700px)}
+ .settingsGrid{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+ #settings small{position:absolute;right:18px;top:10px;margin:0;font-size:11px}
+ .settingsFoot:has(.saveLinks){display:grid;grid-template-columns:1.18fr 1fr;gap:10px;margin-top:9px}
+ #modal .settingsFoot:has(.saveLinks) .row,.saveLinks{margin-top:0;gap:6px}
+ #modal .settingsFoot .row button{height:100%}
+ #modal #settings .saveLinks button{padding:4px 2px}
+ .saveLinks .ico{width:19px}
+ .saveLinks b{font-size:14px}
+}
+@media(max-height:306px) and (orientation:landscape){
+ .settingsFoot:has(.saveLinks){margin-top:5px}
+ #modal #settings .saveLinks button{padding-block:2px}
+}
+@media(max-width:365px){
+ #modal:has(#transfer){padding-inline:13px}
+ #transfer{gap:10px}
+ #modal #transfer .row{gap:5px}
+ #modal #transfer .row button{font-size:13px}
+ .saveCard{font-size:12px}
+ .saveCard b{font-size:20px}
+ .saveBrief{font-size:12px;gap:6px}
+ #modal #transfer p{font-size:13px}
+}
+@media(max-height:460px) and (orientation:landscape){
+ #modal:has(#transfer){width:min(94%,610px);padding:12px 17px}
+ #modal #transfer h2{font-size:20px}
+ #transfer{gap:9px}
+ .saveCard{padding-block:6px}
+ #transfer #saveCode{height:86px}
+}
+#modal:has(#transfer.short){padding:10px 14px}
+#transfer.short{gap:6px}
+#modal #transfer.short h2{font-size:18px}
+#modal #transfer.short p,#transfer.short #saveMessage{font-size:12px;line-height:1.35}
+#transfer.short #saveCode{height:64px;padding:6px 10px}
+#transfer.short .saveBrief{display:none}
+#modal #transfer.short .row button{min-height:37px}
+#modal #transfer.short .recover{min-height:32px;padding:2px}
+#transfer.short .saveCard{padding-block:3px;line-height:1.35}
+#transfer.short .saveCard b{font-size:18px;line-height:1.4}
+#transfer.short:has(#saveMessage:not(:empty)) .saveHelp{display:none}
+@media(orientation:landscape){
+ #transfer.short .saveCard b{display:inline;margin-right:6px}
+ #transfer.short.confirmSave br{display:none}
+}
+#transfer.keyboard :is(h2,.saveHelp,.recover){display:none}
+@media(max-width:500px){
+ #transfer.short #saveCode{height:52px}
+ #modal #transfer.short .recover{min-height:28px}
+}
+#transfer.keyboard #saveCode{height:42px}
+#modal:has(#transfer.keyboard){padding-block:7px}
 /* SVG の原画上で関節を指定。背景は合成レイヤー、細部は小さい画面で省力化。 */
 .unit,.portrait{--pace:calc(var(--rate,1)*var(--mood,1));--phase:0s}
 .unit .monster{transform-origin:60px 60px}
@@ -1912,10 +2029,9 @@ function blankProfile() {
  return {version:1,seen:false,triNote:false,grade:0,titles:[],stats:{},last:{key:'mini',level:1,time:'off',face:false,humans:1},
    prefs:{warnings:true,master:.78,room:.38,sfx:.85,calm:false,quick:false,rotate:true}};
 }
-function loadProfile() {
- const empty=blankProfile();
- try{
-  const src=JSON.parse(localStorage.getItem(CONFIG.storage));
+// 以前の版の不足項目も、これまでと同じ既定値で補う。
+function normalizeProfile(src) {
+  const empty=blankProfile();
   if(!src||src.version!==empty.version)return empty;
   empty.seen=src.seen===true;empty.triNote=src.triNote===true;
   if(Number.isFinite(src.grade))empty.grade=src.grade;
@@ -1931,13 +2047,26 @@ function loadProfile() {
   const t=src.last;
   if(t&&typeof t.key==='string'&&Object.hasOwn(BOARD_DATA,t.key)&&typeof t.time==='string'&&Object.hasOwn(CONFIG.timers,t.time)&&Number.isInteger(t.level)&&CPU_DATA.levels[t.level])
     empty.last={key:t.key,time:t.time,level:t.level,face:t.face===true,humans:t.humans===2?2:1};
- }catch(_){}
- return empty;
+  return empty;
+}
+function loadProfile(){
+ try{return normalizeProfile(JSON.parse(localStorage.getItem(CONFIG.storage)));}
+ catch(_){return blankProfile();}
 }
 let profile=loadProfile(),prefs=profile.prefs,savable=true;
 function save(){
- try{localStorage.setItem(CONFIG.storage,JSON.stringify(profile));}
+ try{localStorage.setItem(CONFIG.storage,JSON.stringify(profile));savable=true;}
  catch(_){savable=false;}
+}
+function useProfile(next){
+ // 再生中の音源も同じ設定オブジェクトを参照している。
+ Object.assign(prefs,next.prefs);
+ next.prefs=prefs;
+ profile=next;
+}
+function resetProfile(){
+ useProfile(blankProfile());
+ save();
 }
 function recordMatch(states,opt,me) {
  const last=states.at(-1), result=last.result, won=result.winner===me;
@@ -1963,6 +2092,114 @@ function recordMatch(states,opt,me) {
  save();
  return earned;
 }
+
+/* 引き継ぎ専用の外装。端末のセーブは従来の JSON のまま。 */
+const SaveTransfer=(()=>{
+ const tag='MAOUBAN',version='1',key=CONFIG.storage,backupKey=key+':backup';
+ const header=tag+'.'+version+'.';
+ const broken='コードが壊れています。最初から最後までもう一度コピーしてください。';
+ const unavailable='この端末に保存できません。空き容量とブラウザの設定を確認してください。';
+ function fail(msg=broken){throw new Error(msg);}
+ // 文字列は ASCII。CRC-32 は貼り付け時の抜けや誤りを検出する。
+ function crc(text){
+   let c=-1;
+   for(let i=0;i<text.length;i++){
+     c^=text.charCodeAt(i);
+     for(let j=0;j<8;j++)c=(c>>>1)^((c&1)?0xedb88320:0);
+   }
+   return ((~c)>>>0).toString(16).padStart(8,'0');
+ }
+ function same(a,b){
+   if(a===b)return true;
+   if(!a||!b||typeof a!=='object'||typeof b!=='object'||Array.isArray(a)!==Array.isArray(b))return false;
+   const fields=Object.keys(a);
+   return fields.length===Object.keys(b).length&&fields.every(k=>Object.hasOwn(b,k)&&same(a[k],b[k]));
+ }
+ function checked(data){
+   // 読み込み時の補完、切り捨て、型変換が少しでも必要なコードは拒否。
+   if(!same(normalizeProfile(data),data))fail('セーブデータの内容が正しくありません。');
+   return data;
+ }
+ function encode(data=profile){
+   const json=JSON.stringify(checked(data));
+   const payload=btoa(String.fromCharCode(...new TextEncoder().encode(json)));
+   const body=header+payload;
+   return body+'.'+crc(body);
+ }
+ function writeOut(){
+   // 現行版と項目が一致するときは、保存時のキーの並びも保つ。
+   let disk;
+   try{disk=JSON.parse(localStorage.getItem(key));}catch(_){}
+   return encode(same(profile,disk)?disk:profile);
+ }
+ function decode(text){
+   if(typeof text!=='string'||text.length>8192)fail();
+   const code=text.replace(/[ \t\r\n]/g,'');
+   if(!code)fail('書き出したコードを貼り付けてください。');
+   const [game,v,payload,check,...extra]=code.split('.');
+   if(game!==tag)fail('「魔王盤」の引き継ぎコードを使ってください。');
+   if(v!==version)fail('このバージョンのコードは読み込めません。');
+   if(extra.length||!payload||check!==crc(header+payload))fail();
+   let data;
+   try{
+     const bytes=atob(payload);
+     if(btoa(bytes)!==payload)fail();
+     const json=new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(bytes,c=>c.charCodeAt(0)));
+     data=JSON.parse(json);
+     if(JSON.stringify(data)!==json)fail();
+   }catch(_){fail();}
+   return checked(data);
+ }
+ function hasBackup(){
+   try{return localStorage.getItem(backupKey)!==null;}catch(_){return false;}
+ }
+ function read(k){
+   try{return localStorage.getItem(k);}catch(_){fail(unavailable);}
+ }
+ function prepare(text,fromBackup=false){
+   // この関数は読み取り専用。画面で確認した値を閉じ込めてから、別の操作で確定する。
+   let next=fromBackup?null:decode(text);
+   const before=read(key),oldBackup=read(backupKey);
+   if(fromBackup){
+     try{
+       const saved=JSON.parse(oldBackup);
+       // v2・v3で最後に保存された端末にも対応。新しい欄を補うのは端末内の旧形式だけ。
+       if(saved?.last&&!Object.hasOwn(saved,'triNote')&&!Object.hasOwn(saved.last,'humans')){
+         saved.triNote=false;saved.last.humans=1;
+       }
+       next=checked(saved);
+     }catch(_){fail('バックアップを読み込めませんでした。');}
+   }
+   const keep=before??JSON.stringify(profile),incoming=fromBackup?oldBackup:JSON.stringify(next);
+   let current=profile;
+   try{if(before!==null)current=normalizeProfile(JSON.parse(before));}catch(_){}
+   function commit(){
+     if(read(key)!==before||read(backupKey)!==oldBackup)
+       fail('別の画面でデータが変わりました。もう一度確認してください。');
+     try{
+       localStorage.setItem(backupKey,keep);
+       if(localStorage.getItem(backupKey)!==keep)fail();
+     }catch(_){fail('バックアップを保存できないため、読み込みを中止しました。');}
+     try{
+       localStorage.setItem(key,incoming);
+       if(localStorage.getItem(key)!==incoming)fail();
+     }catch(_){
+       // 本体への書き込みが失敗したら、以前のバックアップも可能な限り維持する。
+       try{
+         if(localStorage.getItem(key)===before&&localStorage.getItem(backupKey)===keep){
+           if(oldBackup===null)localStorage.removeItem(backupKey);
+           else localStorage.setItem(backupKey,oldBackup);
+         }
+       }catch(_){}
+       fail(unavailable);
+     }
+     useProfile(normalizeProfile(JSON.parse(incoming)));
+     savable=true;
+   }
+   return {current,next,commit};
+ }
+ return {writeOut,decode,prepare,hasBackup,backupKey};
+})();
 'use strict';
 // 音源はすべて数式で合成。同じ音源を OfflineAudioContext にも接続できる。
 function makeOrchestra(ctx,prefs){
@@ -2954,6 +3191,9 @@ const seatNames=['先手','後手','三手'];
 const wins={boss:'ボスを取った！',try:'敵陣で生き残った！',throne:'玉座を1周守りきった！',resign:'降参',repeat:'同じ局面が3回',blocked:'動ける駒がありません',time:'時間切れ'};
 const icons={
   smile:'M22 12A10 10 0 1 1 2 12A10 10 0 0 1 22 12 M8 9V10M16 9V10 M8 14Q12 19 16 14',
+  writeOut:'M4 15V20H20V15 M12 15V3 M6 9L12 3L18 9',
+  readIn:'M4 15V20H20V15 M12 3V15 M6 9L12 15L18 9',
+  copy:'M9 8H20V21H9Z M5 16H4V3H15V4',
   back:'M14 5L7 12L14 19 M7 12H21',
   undo:'M4 5V11H10 M4 11C8 1 21 4 21 13C21 20 13 23 7 18',
   help:'M4 5Q8 3 12 6Q16 3 20 5V19Q16 17 12 20Q8 17 4 19Z M12 6V20',
@@ -4805,8 +5045,14 @@ function settings(){
  ${!S||triBoard()&&!online()?toggle('rotate','三つ巴の盤','回転あり','回転なし'):''}
  ${S?.alive.length===2&&options.mode==='local'?`<div class="setting">ふたりの向き${btn('face',options.face?'対面':'横並び')}</div>`:''}
  </div></div>
- <div class="row">${S?'':btn('resetData','データ初期化') }${btn('close','とじる','primary')}</div>
- <small>魔王盤 v${CONFIG.version}${savable?'':'　保存できません'}</small></div>`);
+ <div class="settingsFoot">
+   ${S?'':`<div class="saveLinks">
+     ${btn('transfer-out',icon('writeOut')+'<span>セーブデータの<b>書き出し</b></span>','','aria-label="セーブデータの書き出し"')}
+     ${btn('transfer-in',icon('readIn')+'<span>セーブデータの<b>読み込み</b></span>','','aria-label="セーブデータの読み込み"')}
+   </div>`}
+   <div class="row">${S?'':btn('resetData','データ初期化') }${btn('close','とじる','primary')}</div>
+ </div>
+ <small>${savable?'魔王盤 v'+CONFIG.version:'保存できません'}</small></div>`);
 }
 const instructions=[
  ['駒を動かそう','自分の駒をタップして、光るマスをタップ。駒のふちにある印が、進める方向だよ。','赤く光る相手は取れるよ。ボスが取られそうなときは、逃げるか仲間で守ろう。'],
@@ -4856,6 +5102,7 @@ function action(name) {
   case 'diagram':hexGuide=!hexGuide;library(entry,form);break;
   case 'form':library(entry,+arg);break;
   case 'settings':settings();break;
+  case 'transfer':if(!S)SavePanel.act(arg);break;
   case 'how':how();break;
   case 'howBack':how(howPage-1);break;
   case 'howNext':how(howPage+1);break;
@@ -4867,7 +5114,7 @@ function action(name) {
   case 'toggle':if(arg==='rotate')rotateSetting(!prefs.rotate);else prefs[arg]=!prefs[arg];save();motionPrefs();settings();break;
   case 'sound':prefs.master=prefs.master?0:.78;Sound.mix();save();home();break;
   case 'testAudio':Sound.play('test');if(!prefs.master||!prefs.sfx)notice('音量を上げてください');break;
-  case 'resetData':ask('データを初期化？','戦績、称号、段位と設定が消えます。','初期化する',()=>{Net.forget();profile=blankProfile();Object.assign(prefs,profile.prefs);profile.prefs=prefs;motionPrefs();save();Sound.mix();home();});break;
+  case 'resetData':ask('データを初期化？','戦績、称号、段位と設定が消えます。'+(SaveTransfer.hasBackup()?'<br>読み込み前のバックアップは残ります。':''),'初期化する',()=>{Net.forget();resetProfile();motionPrefs();Sound.mix();home();});break;
   case 'resign':if(S&&!S.result&&!review){
    const p=options.mode==='local'||(options.mode==='cpu'&&!cpuSeat(S.turn))?S.turn:localSeat();
    if(online()&&!S.alive[p]){Lobby.leave();break;}
@@ -4885,6 +5132,130 @@ function action(name) {
   case 'endReview':Battle.clear();replayPause();review=null;S=historyList.at(-1);mount();render();finish();break;
  }
 }
+
+const SavePanel=(()=>{
+ const button=(id,label,cls='')=>btn('transfer-'+id,label,cls);
+ const status='<div id="saveMessage" role="status" aria-live="polite" aria-atomic="true"></div>';
+ function message(text,error=false){
+   const el=$('saveMessage');
+   if(!el)return;
+   el.classList.toggle('warning',error);
+   el.textContent=text;
+ }
+ // キーボードが開いても貼り付け欄と操作ボタンを見える範囲に並べる。
+ function fit(){
+   const panel=$('transfer');
+   if(!panel)return;
+   const v=window.visualViewport,h=v?.height??innerHeight,top=v?.offsetTop??0;
+   shade.style.setProperty('--code-top',Math.max(0,top)+'px');
+   shade.style.setProperty('--code-bottom',Math.max(0,innerHeight-h-top)+'px');
+   // 上部の安全領域とキーボードの両方を除いた、実際に使える高さを基準にする。
+   const room=Math.min(h,shade.clientHeight);
+   const wide=matchMedia('(max-height:460px) and (orientation:landscape)').matches;
+   panel.classList.toggle('short',room<=(wide?350:445));
+   panel.classList.toggle('keyboard',room<240);
+ }
+ function display(type,body,callback){
+   show(`<div id="transfer" class="${type}">${body}</div>`,callback);
+   fit();
+   modal.scrollTop=0;
+ }
+ function details(data){
+   const sum=k=>Object.values(data.stats).reduce((n,row)=>n+BigInt(row[k]),0n);
+   const w=sum('w'),l=sum('l'),d=sum('d');
+   return {grade:CONFIG.grades[data.grade],count:w+l+d,titles:data.titles.length,w,l,d};
+ }
+ function form(out,code=''){
+   const title=out?'セーブデータの書き出し':'セーブデータの読み込み';
+   const info=details(profile);
+   const summary=out?`<div class="saveBrief">${icon('crown')}<b>${info.grade}</b><span>対局 ${info.count}局</span><span>称号 ${info.titles}個</span></div>`:'';
+   const help=out?'コードをコピーして、メモなどに保存してください。':'書き出したコードを貼り付けてください。次の画面で内容を確認できます。';
+   const label=out?'引き継ぎコード':'引き継ぎコードの貼り付け';
+   display(out?'exportSave':'importSave',`
+     <h2>${title}</h2>
+     ${summary}
+     <p class="saveHelp" id="saveHelp">${help}</p>
+     <textarea id="saveCode" aria-label="${label}" aria-describedby="saveHelp saveMessage" dir="ltr"
+       autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" rows="4"
+       ${out?'aria-readonly="true" inputmode="none"':'placeholder="MAOUBAN.1.…"'}></textarea>
+     ${status}
+     <div class="row">
+       ${btn('settings','もどる')}
+       ${out?button('select','全選択')+button('copy',icon('copy')+'コピー','primary'):button('preview','読み込む','primary')}
+     </div>
+     ${!out&&SaveTransfer.hasBackup()?button('backup',icon('undo')+'読み込み前のデータに戻す','recover'):''}`);
+   const field=$('saveCode');
+   if(!out){
+     field.value=code;
+     field.addEventListener('input',()=>message(''));
+   }else{
+     // 一部のWebKitはreadonlyだと外付けキーボードからコピーできない。
+     // 選択と標準コピーを残し、編集だけを止める。変換入力にも備えて原文を保持する。
+     field.addEventListener('beforeinput',e=>e.preventDefault());
+     field.addEventListener('input',()=>{field.value=field.defaultValue;});
+     try{field.defaultValue=SaveTransfer.writeOut();}
+     catch(_){
+       message('書き出せないデータが含まれています。',true);
+       for(const el of modal.querySelectorAll('[data-act^="transfer-"]'))el.disabled=true;
+     }
+   }
+ }
+ function selectAll(field){
+   field.focus({preventScroll:true});
+   field.select();
+   field.setSelectionRange(0,field.value.length);
+ }
+ async function copy(){
+   const field=$('saveCode');
+   if(!field?.defaultValue)return;
+   try{
+     // Safari のユーザー操作の中で、他の非同期処理をはさまずに呼ぶ。
+     await navigator.clipboard.writeText(field.defaultValue);
+     if(field.isConnected)message('コピーしました。');
+   }catch(_){
+     if(!field.isConnected)return;
+     selectAll(field);
+     message('自動コピーができません。選んだ文字を長押しして「コピー」を選んでください。',true);
+   }
+ }
+ function card(title,data){
+   const s=details(data);
+   return `<div class="saveCard"><div>${title}</div><b>${s.grade}</b>
+     <span>対局 ${s.count}局</span><span>称号 ${s.titles}個</span>
+     <div>${s.w}勝 ${s.l}敗 ${s.d}引分</div></div>`;
+ }
+ function preview(fromBackup){
+   const code=$('saveCode').value;
+   let plan;
+   try{plan=SaveTransfer.prepare(code,fromBackup);}
+   catch(err){message(err.message,true);return;}
+   const label=fromBackup?'バックアップ':'読み込むデータ';
+   display('confirmSave',`
+     <h2>${fromBackup?'復元の確認':'読み込みの確認'}</h2>
+     <div class="saveCompare">${card('現在のデータ',plan.current)}${icon('arrow')}${card(label,plan.next)}</div>
+     <p>戦績・段位・称号・設定を上書きします。<br>今のデータは1件だけバックアップします。</p>
+     ${status}
+     <div class="row">${button('cancel','もどる')}${button('commit','上書きする','primary')}</div>`,
+     choice=>{
+       if(choice==='cancel')return form(false,code);
+       if(choice!=='commit')return;
+       try{plan.commit();}
+       catch(err){message(err.message,true);return;}
+       motionPrefs();Sound.mix();home();
+       notice(fromBackup?'前のデータに戻しました':'セーブデータを読み込みました',2200);
+     });
+ }
+ function act(arg){
+   switch(arg){
+     case 'out':case 'in':return form(arg==='out');
+     case 'copy':return copy();
+     case 'select':selectAll($('saveCode'));message('全文を選びました。長押しでコピーできます。');break;
+     case 'preview':case 'backup':return preview(arg==='backup');
+     case 'cancel':case 'commit':return modalAction?.(arg);
+   }
+ }
+ return {act,fit};
+})();
 let pointer=null;
 const getButton=el=>el?.closest?.('button[data-act]:not(:disabled)');
 document.addEventListener('pointerdown',e=>{
@@ -4892,6 +5263,8 @@ document.addEventListener('pointerdown',e=>{
  Sound.unlock();
  const el=getButton(e.target);
  if(!el||(!shade.hidden&&!shade.contains(el)))return;
+ // タップ後に合成されるmousedownが入力欄から選択を奪うのを防ぐ。
+ if(el.dataset.act==='transfer-select'||el.dataset.act==='transfer-copy')e.preventDefault();
  pointer={el,x:e.clientX,y:e.clientY,id:e.pointerId};
  el.classList.add('pressed');
 });
@@ -4908,9 +5281,18 @@ document.addEventListener('click',e=>{
  const el=getButton(e.target);
  if(el&&e.detail===0&&(shade.hidden||shade.contains(el)))action(el.dataset.act);
 });
-for (const event of ['contextmenu','selectstart','gesturestart','gesturechange','dragstart','dblclick']) document.addEventListener(event,e=>e.preventDefault(),{passive:false});
+// 引き継ぎ欄にだけiOSの長押し・範囲選択・貼り付けを許可する。
+for(const event of ['contextmenu','selectstart','gesturestart','gesturechange','dragstart','dblclick']){
+ document.addEventListener(event,e=>{
+   if(e.target?.id==='saveCode'&&!event.startsWith('gesture'))return;
+   e.preventDefault();
+ },{passive:false});
+}
 window.addEventListener('resize',layout);
 window.visualViewport?.addEventListener('resize',layout);
+window.addEventListener('resize',SavePanel.fit);
+window.visualViewport?.addEventListener('resize',SavePanel.fit);
+window.visualViewport?.addEventListener('scroll',SavePanel.fit);
 
 function motionPrefs(){document.body.classList.toggle('calm',!!prefs.calm);}
 document.addEventListener('visibilitychange',()=>document.body.classList.toggle('hidden',document.hidden));
